@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Untuk Kamu</title>
+
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Playfair+Display&display=swap");
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        background: black;
+        color: white;
+        height: 100vh;
+        font-family: "Playfair Display", serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        overflow: hidden;
+        cursor: pointer;
+      }
+
+      .scene {
+        position: absolute;
+        width: 100%;
+        opacity: 0;
+      }
+
+      .show {
+        opacity: 1;
+      }
+
+      .name {
+        font-size: 2.6em;
+        margin-bottom: 30px;
+        animation: fadeUp 4s forwards;
+        text-shadow: 0 0 15px rgba(255, 255, 255, 0.4);
+      }
+
+      .text span {
+        display: block;
+        font-size: 1.2em;
+        line-height: 1.8;
+        opacity: 0;
+        animation: fadeUp 3.5s forwards;
+      }
+
+      .text span:nth-child(1) {
+        animation-delay: 4s;
+      }
+      .text span:nth-child(2) {
+        animation-delay: 7s;
+      }
+      .text span:nth-child(3) {
+        animation-delay: 10s;
+      }
+
+      /* ENDING */
+      .end-main {
+        font-size: 1.6em;
+        opacity: 0;
+        animation: endIn 4s forwards;
+        text-shadow: 0 0 18px rgba(255, 255, 255, 0.5);
+      }
+
+      .end-sub {
+        margin-top: 18px;
+        font-size: 1.1em;
+        opacity: 0;
+        animation: fadeIn 4s forwards;
+        animation-delay: 3s;
+        color: rgba(255, 255, 255, 0.85);
+      }
+
+      /* Love */
+      .heart {
+        position: absolute;
+        bottom: -20px;
+        font-size: 16px;
+        color: rgba(255, 120, 160, 0.45);
+        animation: floatUp 10s linear infinite;
+      }
+
+      /* Animations */
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes fadeIn {
+        to {
+          opacity: 1;
+        }
+      }
+
+      @keyframes endIn {
+        from {
+          opacity: 0;
+          letter-spacing: 6px;
+          transform: scale(0.95);
+        }
+        to {
+          opacity: 1;
+          letter-spacing: 1px;
+          transform: scale(1);
+        }
+      }
+
+      @keyframes floatUp {
+        from {
+          transform: translateY(0);
+          opacity: 0;
+        }
+        20% {
+          opacity: 1;
+        }
+        to {
+          transform: translateY(-110vh);
+          opacity: 0;
+        }
+      }
+    </style>
+  </head>
+
+  <body onclick="startRomance()">
+    <audio id="music" loop>
+      <source src="dewa19.mp3" type="audio/mpeg" />
+    </audio>
+
+    <!-- SCENE 1 -->
+    <div class="scene show" id="scene1">
+      <div class="name">Sayang Riri</div>
+      <div class="text">
+        <span>Aku tahu jarak sering melelahkan.</span>
+        <span>Aku tidak menjanjikan semuanya mudah.</span>
+        <span>Aku memilih tetap di sini.</span>
+      </div>
+    </div>
+
+    <!-- SCENE 2 -->
+    <div class="scene" id="scene2">
+      <div class="end-main">aku tetap memilih kamu</div>
+      <div class="end-sub">terima kasih, sayang ❤</div>
+    </div>
+
+    <script>
+      let started = false;
+
+      function startRomance() {
+        if (started) return;
+        started = true;
+
+        document.getElementById("music").play();
+
+        // hearts
+        setInterval(() => {
+          const heart = document.createElement("div");
+          heart.className = "heart";
+          heart.innerHTML = "❤";
+          heart.style.left = Math.random() * 100 + "vw";
+          heart.style.animationDuration = 8 + Math.random() * 4 + "s";
+          document.body.appendChild(heart);
+          setTimeout(() => heart.remove(), 12000);
+        }, 1500);
+
+        // transition
+        setTimeout(() => {
+          document.getElementById("scene1").style.opacity = 0;
+        }, 15000);
+
+        setTimeout(() => {
+          document.getElementById("scene1").style.display = "none";
+          document.getElementById("scene2").classList.add("show");
+        }, 19000);
+      }
+    </script>
+  </body>
+</html>
